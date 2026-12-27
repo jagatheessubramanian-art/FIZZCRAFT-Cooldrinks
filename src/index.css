@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "Noto Sans Tamil", "Nirmala UI", "Latha", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Tamil", "Nirmala UI", "Latha", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+/* Tamil script needs slightly taller line-height and zero aggressive tracking to avoid glyph clipping */
+html[lang="ta"] h1,
+html[lang="ta"] h2,
+html[lang="ta"] h3,
+html[lang="ta"] h4 {
+  letter-spacing: -0.01em;
+  line-height: 1.24;
+  overflow-wrap: break-word;
+}
+
+html[lang="ta"] button,
+html[lang="ta"] a,
+html[lang="ta"] p,
+html[lang="ta"] span {
+  overflow-wrap: break-word;
+}
+
+body {
+  background-color: #0b0f19;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+button:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+/* Tactile 3D Glossy Icon Badges */
+.icon-3d {
+  position: relative;
+  overflow: hidden;
+  transform: perspective(180px) rotateX(6deg) translateZ(0);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.28),
+    0 6px 14px -4px rgba(0, 0, 0, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+}
+
+.icon-3d::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 255, 255, 0.08) 42%,
+    transparent 52%
+  );
+  pointer-events: none;
+}
+
+a:hover .icon-3d,
+button:hover .icon-3d,
+.group:hover .icon-3d {
+  transform: perspective(180px) rotateX(-8deg) translateY(-1.5px) scale(1.06);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+    inset 0 -2.5px 0 rgba(0, 0, 0, 0.3),
+    0 10px 20px -5px rgba(0, 0, 0, 0.5),
+    0 4px 8px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="light"] .icon-3d {
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.75),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.2),
+    0 6px 12px -4px rgba(72, 54, 28, 0.28),
+    0 2px 4px rgba(72, 54, 28, 0.14);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Light Theme Overrides — Editorial Warm Ivory UI */
+html[data-theme="light"] body,
+html[data-theme="light"] #top {
+  background-color: #faf7f2 !important;
+  background-image: radial-gradient(circle at 85% 12%, rgba(243, 201, 139, 0.18), transparent 42%),
+    radial-gradient(circle at 12% 28%, rgba(255, 255, 255, 0.7), transparent 48%);
+  color: #111827 !important;
+}
+
+html[data-theme="light"] #menu,
+html[data-theme="light"] #reviews,
+html[data-theme="light"] #contact {
+  background-color: #f3eee5 !important;
+}
+
+html[data-theme="light"] .text-white {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .text-slate-100,
+html[data-theme="light"] .text-slate-200 {
+  color: #1e293b !important;
+}
+
+html[data-theme="light"] .text-slate-300,
+html[data-theme="light"] .text-slate-400 {
+  color: #475569 !important;
+}
+
+/* Soft natural shadows in light mode */
+html[data-theme="light"] header .backdrop-blur-xl {
+  box-shadow: 0 10px 30px -10px rgba(72, 54, 28, 0.12), 0 2px 6px rgba(72, 54, 28, 0.05) !important;
+}
+
+html[data-theme="light"] .shadow-\[0_20px_50px_rgba\(0\,0\,0\,0\.45\)\],
+html[data-theme="light"] .shadow-\[0_14px_36px_rgba\(0\,0\,0\,0\.35\)\],
+html[data-theme="light"] .shadow-\[0_12px_40px_rgba\(0\,0\,0\,0\.3\)\] {
+  box-shadow: 0 14px 34px -14px rgba(72, 54, 28, 0.14), 0 2px 8px rgba(72, 54, 28, 0.04) !important;
+}
+
+html[data-theme="light"] header .backdrop-blur-xl,
+html[data-theme="light"] aside,
+html[data-theme="light"] .bg-\[\#111724\],
+html[data-theme="light"] .bg-\[\#111724\]\/70,
+html[data-theme="light"] .bg-\[\#111724\]\/80,
+html[data-theme="light"] .bg-\[\#111724\]\/85,
+html[data-theme="light"] .bg-\[\#111724\]\/88,
+html[data-theme="light"] .bg-\[\#111724\]\/95,
+html[data-theme="light"] .bg-\[\#1a2232\]\/90,
+html[data-theme="light"] .bg-\[\#1a2335\],
+html[data-theme="light"] .bg-\[\#131a27\],
+html[data-theme="light"] .bg-\[\#131a27\]\/90,
+html[data-theme="light"] .bg-\[\#101624\]\/92,
+html[data-theme="light"] .bg-\[\#141b29\],
+html[data-theme="light"] .bg-\[\#151c2c\],
+html[data-theme="light"] .bg-\[\#161e2e\],
+html[data-theme="light"] .bg-\[\#0e1420\],
+html[data-theme="light"] .bg-\[\#0b101b\],
+html[data-theme="light"] .bg-\[\#362c22\],
+html[data-theme="light"] .bg-slate-950\/60,
+html[data-theme="light"] .bg-slate-950\/70,
+html[data-theme="light"] .bg-slate-950\/75,
+html[data-theme="light"] .bg-slate-950\/80,
+html[data-theme="light"] .bg-slate-950\/82,
+html[data-theme="light"] .bg-slate-900\/95 {
+  background-color: rgba(248, 244, 236, 0.98) !important;
+}
+
+/* High-contrast champagne-gold and emerald text on light backgrounds */
+html[data-theme="light"] .text-\[\#f3c98b\],
+html[data-theme="light"] .text-\[\#f3d29b\],
+html[data-theme="light"] .text-amber-300,
+html[data-theme="light"] .text-amber-400 {
+  color: #92400e !important;
+}
+
+html[data-theme="light"] .text-emerald-300,
+html[data-theme="light"] .text-emerald-400 {
+  color: #047857 !important;
+}
+
+html[data-theme="light"] .bg-\[\#362c22\] {
+  background-color: #fef3c7 !important;
+  border-color: rgba(180, 83, 9, 0.35) !important;
+}
+
+html[data-theme="light"] .border-white\/10,
+html[data-theme="light"] .border-white\/15 {
+  border-color: rgba(120, 96, 62, 0.16) !important;
+}
+
+html[data-theme="light"] .bg-white\/5,
+html[data-theme="light"] .bg-white\/10,
+html[data-theme="light"] .bg-white\/15,
+html[data-theme="light"] .bg-white\/\[0\.03\],
+html[data-theme="light"] .bg-white\/\[0\.04\],
+html[data-theme="light"] .bg-white\/\[0\.06\],
+html[data-theme="light"] .bg-white\/\[0\.08\] {
+  background-color: rgba(120, 96, 62, 0.06) !important;
+}
+
+html[data-theme="light"] .bg-gradient-to-r.from-\[\#f6d59e\],
+html[data-theme="light"] .bg-emerald-500 {
+  color: #0f172a !important;
+}
+
+html[data-theme="light"] .animate-marquee span {
+  color: #1e293b !important;
+}
+
+html[data-theme="light"] .newsletter-card {
+  background-image: linear-gradient(135deg, #fff8eb 0%, #ffffff 55%, #f5efe4 100%) !important;
+  border-color: rgba(180, 83, 9, 0.22) !important;
+  box-shadow: 0 14px 36px -14px rgba(120, 96, 62, 0.18) !important;
+}
+
+html[data-theme="light"] footer {
+  border-color: rgba(120, 96, 62, 0.16) !important;
+}
+
+html[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #f3eee5;
+}
+html[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #cbbca4;
+}
+html[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: #b5a387;
+}

@@ -1,0 +1,171 @@
+/* Isolated styles for the FIZZCRAFT Preloader Overlay */
+.fc-loader-overlay {
+  --lc-bg-primary: #0b0f19;
+  --lc-bg-secondary: #182030;
+  --lc-liquid-top: #fde68a;
+  --lc-liquid-mid: #f3c98b;
+  --lc-liquid-bottom: #b45309;
+  --lc-accent: #f3c98b;
+  --lc-accent-glow: rgba(243, 201, 139, 0.38);
+  --lc-wave-back: rgba(214, 162, 94, 0.5);
+  --lc-bubble-color: rgba(255, 251, 235, 0.8);
+  --lc-foam-color: #fffbeb;
+
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 42%,
+    var(--lc-bg-secondary) 0%,
+    var(--lc-bg-primary) 72%
+  );
+  color: #f8fafc;
+  clip-path: inset(0% 0% 0% 0%);
+  opacity: 1;
+  transition:
+    clip-path 0.85s cubic-bezier(0.77, 0, 0.175, 1),
+    opacity 0.55s ease;
+  overflow: hidden;
+}
+
+.fc-loader-overlay.is-hiding {
+  clip-path: inset(0% 0% 100% 0%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fc-loader-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  opacity: 0.35;
+  background: radial-gradient(circle, var(--lc-accent) 0%, transparent 70%);
+}
+
+.fc-loader-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+}
+
+.fc-glass-wrapper {
+  position: relative;
+  filter: drop-shadow(0 24px 48px var(--lc-accent-glow));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fc-glass-wrapper.is-ready {
+  transform: scale(1.06);
+}
+
+.fc-wave-front {
+  animation: fcWaveSlideFront 2.4s linear infinite;
+}
+
+.fc-wave-back {
+  animation: fcWaveSlideBack 3.4s linear infinite;
+}
+
+@keyframes fcWaveSlideFront {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-160px);
+  }
+}
+
+@keyframes fcWaveSlideBack {
+  0% {
+    transform: translateX(-160px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.fc-ice-cube {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: fcIceBob 3.2s ease-in-out infinite;
+}
+
+.fc-ice-cube-2 {
+  animation-duration: 3.8s;
+  animation-delay: -1.1s;
+}
+
+.fc-ice-cube-3 {
+  animation-duration: 2.9s;
+  animation-delay: -0.6s;
+}
+
+@keyframes fcIceBob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(calc(var(--rot, 0deg) + 5deg));
+  }
+}
+
+.fc-svg-bubble {
+  animation: fcRiseBubble var(--dur, 2.2s) ease-in infinite;
+  animation-delay: var(--delay, 0s);
+  opacity: 0;
+}
+
+@keyframes fcRiseBubble {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(var(--sway, 8px), -210px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.fc-loader-status {
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.fc-loader-status.is-switching {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.fc-fizz-burst-particle {
+  position: fixed;
+  border-radius: 50%;
+  background: #fef3c7;
+  pointer-events: none;
+  z-index: 110;
+  animation: fcBurstOut 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fcBurstOut {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);
+    opacity: 0;
+  }
+}

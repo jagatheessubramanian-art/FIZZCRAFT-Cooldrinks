@@ -1,0 +1,260 @@
+/* Animated Frosted Beverage Cooler Login Overlay */
+.fc-login-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: safe center;
+  justify-content: flex-start;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1.5rem 1.25rem;
+  background-color: #0b0f19;
+  animation: fcLoginFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (min-width: 768px) {
+  .fc-login-overlay {
+    padding-left: clamp(2rem, 8vw, 7rem);
+  }
+}
+
+@media (max-width: 767px) {
+  .fc-login-overlay {
+    justify-content: center;
+  }
+}
+
+@keyframes fcLoginFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fc-login-bg {
+  position: fixed;
+  inset: -4%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: fcCoolerZoom 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes fcCoolerZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+/* Soft Cold Mist / Vapor Drift */
+.fc-login-mist {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 32% at 15% 88%, rgba(255, 255, 255, 0.38), transparent 72%),
+    radial-gradient(ellipse 42% 30% at 88% 82%, rgba(255, 255, 255, 0.3), transparent 70%),
+    radial-gradient(ellipse 50% 24% at 45% 12%, rgba(255, 255, 255, 0.24), transparent 72%);
+  animation: fcMistDrift 9s ease-in-out infinite alternate;
+  filter: blur(18px);
+}
+
+@keyframes fcMistDrift {
+  0% {
+    transform: translate3d(-16px, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(20px, -14px, 0) scale(1.06);
+    opacity: 0.9;
+  }
+}
+
+/* Subtle Vignette for Readability */
+.fc-login-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 12, 20, 0.32) 0%,
+    rgba(8, 12, 20, 0.08) 55%,
+    rgba(8, 12, 20, 0.18) 100%
+  );
+}
+
+/* Frosted Glassmorphic Card */
+.fc-login-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 400px;
+  margin: auto 0;
+  border-radius: 26px;
+  padding: 1.75rem 1.75rem;
+  background: rgba(240, 240, 238, 0.62);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+  color: #1a1d24;
+  animation: fcCardEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  overflow: hidden;
+}
+
+@keyframes fcCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Subtle glossy condensation sheen on the frosted card */
+.fc-login-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.55) 0 3px, transparent 4px),
+    radial-gradient(circle at 86% 22%, rgba(255, 255, 255, 0.5) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 92% 42%, rgba(255, 255, 255, 0.45) 0 3px, transparent 4px),
+    radial-gradient(circle at 8% 66%, rgba(255, 255, 255, 0.45) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 78% 88%, rgba(255, 255, 255, 0.42) 0 3px, transparent 4px),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.32) 0%, transparent 45%);
+}
+
+/* Floating Ambient Fizz Bubbles */
+.fc-login-bubble {
+  position: fixed;
+  bottom: -20px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.15));
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  animation: fcLoginBubbleRise var(--b-dur, 7s) linear infinite;
+  animation-delay: var(--b-delay, 0s);
+}
+
+@keyframes fcLoginBubbleRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-108vh) translateX(var(--b-sway, 16px)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.fc-login-input {
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(15, 23, 42, 0.16);
+  color: #111827;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fc-login-input::placeholder {
+  color: #64748b;
+}
+
+.fc-login-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.88);
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.18);
+}
+
+.fc-login-submit {
+  background: linear-gradient(135deg, #ff7433 0%, #ee4f16 100%);
+  box-shadow: 0 10px 24px rgba(238, 79, 22, 0.38);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.fc-login-submit:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 28px rgba(238, 79, 22, 0.45);
+}
+
+.fc-login-submit:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Frosted Google Account Chooser Card (orange glow border matching reference) */
+.fc-account-chooser-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 420px;
+  margin: auto;
+  border-radius: 26px;
+  padding: 2rem 1.75rem 1.5rem;
+  background: rgba(140, 140, 145, 0.34);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  border: 2px solid rgba(255, 118, 48, 0.85);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.48),
+    0 0 32px rgba(255, 116, 51, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  animation: fcCardEnter 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  overflow: hidden;
+}
+
+.fc-account-chooser-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 14%, rgba(255, 255, 255, 0.38) 0 3px, transparent 4px),
+    radial-gradient(circle at 88% 20%, rgba(255, 255, 255, 0.34) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 90% 48%, rgba(255, 255, 255, 0.3) 0 3px, transparent 4px),
+    radial-gradient(circle at 10% 72%, rgba(255, 255, 255, 0.3) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 80% 88%, rgba(255, 255, 255, 0.28) 0 3px, transparent 4px);
+}
+
+.fc-account-row {
+  background: linear-gradient(90deg, rgba(235, 128, 66, 0.56), rgba(208, 112, 58, 0.42));
+  border: 1px solid rgba(255, 210, 178, 0.65);
+  transition: transform 0.18s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.fc-account-row:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(90deg, rgba(244, 134, 68, 0.72), rgba(220, 118, 62, 0.58));
+  box-shadow: 0 8px 20px rgba(238, 79, 22, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-login-bg,
+  .fc-login-mist,
+  .fc-login-bubble,
+  .fc-login-card,
+  .fc-account-chooser-card,
+  .fc-login-overlay {
+    animation: none !important;
+  }
+}
