@@ -115,6 +115,7 @@ export default function LoginPage({
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
   const [success, setSuccess] = useState(false);
+  const [googleSuccess, setGoogleSuccess] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const authTimerRef = useRef(null);
@@ -152,15 +153,30 @@ export default function LoginPage({
 
   if (!isOpen) return null;
 
-  const completeAuth = (displayName, userEmail) => {
+  const completeAuth = (displayName, userEmail, { isGoogle = false } = {}) => {
     setError('');
     setInfo('');
+    if (authTimerRef.current) clearTimeout(authTimerRef.current);
+
+    if (isGoogle) {
+      setGoogleSuccess(true);
+      authTimerRef.current = setTimeout(() => {
+        setGoogleSuccess(false);
+        setView('login');
+        if (onAuthSuccess) {
+          onAuthSuccess({ name: displayName, email: userEmail, rememberMe });
+        }
+        onClose();
+        authTimerRef.current = null;
+      }, 1450);
+      return;
+    }
+
     setSuccess(true);
     setView('login');
     if (onAuthSuccess) {
       onAuthSuccess({ name: displayName, email: userEmail, rememberMe });
     }
-    if (authTimerRef.current) clearTimeout(authTimerRef.current);
     authTimerRef.current = setTimeout(() => {
       setSuccess(false);
       onClose();
@@ -235,7 +251,7 @@ export default function LoginPage({
       try {
         const result = await signInWithPopup(auth, googleProvider);
         setGoogleLoading(false);
-        completeAuth(result.user.displayName || 'Google User', result.user.email || '');
+        completeAuth(result.user.displayName || 'Google User', result.user.email || '', { isGoogle: true });
       } catch (err) {
         setGoogleLoading(false);
         const msg = getFirebaseAuthMessage(err);
@@ -271,7 +287,7 @@ export default function LoginPage({
             if (!res.ok) throw new Error('Failed to load Google profile');
             const profile = await res.json();
             setGoogleLoading(false);
-            completeAuth(profile.name || 'Google User', profile.email || '');
+            completeAuth(profile.name || 'Google User', profile.email || '', { isGoogle: true });
           } catch {
             setGoogleLoading(false);
             setError('Could not fetch your Google profile. Please try again.');
@@ -328,7 +344,7 @@ export default function LoginPage({
     setNewEmail('');
     setNewError('');
     setShowAddAccount(false);
-    completeAuth(account.name, account.email);
+    completeAuth(account.name, account.email, { isGoogle: true });
   };
 
   const handleAppleDemo = () => {
@@ -424,7 +440,7 @@ export default function LoginPage({
                 <button
                   key={acc.email}
                   type="button"
-                  onClick={() => completeAuth(acc.name, acc.email)}
+                  onClick={() => completeAuth(acc.name, acc.email, { isGoogle: true })}
                   className="fc-account-row w-full flex items-center gap-3.5 px-3.5 py-3 rounded-2xl cursor-pointer"
                 >
                   <div
@@ -752,6 +768,39 @@ export default function LoginPage({
                 </div>
               </form>
             )}
+          </div>
+        </div>
+      )}
+      {/* Google Sign-In Success Animation Overlay (matches reference on mobile & desktop) */}
+      {googleSuccess && (
+        <div
+          className="fc-google-success-overlay"
+          role="status"
+          aria-live="polite"
+          aria-label="Sign in Successful"
+        >
+          <div className="fc-google-success-content">
+            <div className="fc-google-success-badge">
+              <span className="fc-google-success-ripple" aria-hidden="true" />
+              <span className="fc-google-success-glow" aria-hidden="true" />
+              <svg
+                className="fc-google-success-check"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6.5 12.5L10.2 16.2L17.8 8.4"
+                  stroke="#d1fae5"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+            <div className="fc-google-success-pill">
+              Sign in Successful
+            </div>
           </div>
         </div>
       )}
