@@ -168,7 +168,7 @@ export default function LoginPage({
         }
         onClose();
         authTimerRef.current = null;
-      }, 1450);
+      }, 1850);
       return;
     }
 
@@ -352,6 +352,7 @@ export default function LoginPage({
   };
 
   return (
+    <>
     <div
       className="fc-login-overlay"
       role="dialog"
@@ -771,7 +772,8 @@ export default function LoginPage({
           </div>
         </div>
       )}
-      {/* Google Sign-In Success Animation Overlay (matches reference on mobile & desktop) */}
+    </div>
+      {/* Google Sign-In Success Animation Overlay rendered as a top-level sibling so fixed positioning never clips */}
       {googleSuccess && (
         <div
           className="fc-google-success-overlay"
@@ -791,8 +793,9 @@ export default function LoginPage({
               >
                 <path
                   d="M6.5 12.5L10.2 16.2L17.8 8.4"
-                  stroke="#d1fae5"
-                  strokeWidth="3"
+                  pathLength="100"
+                  stroke="#ecfdf5"
+                  strokeWidth="3.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                 />
@@ -804,6 +807,6 @@ export default function LoginPage({
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

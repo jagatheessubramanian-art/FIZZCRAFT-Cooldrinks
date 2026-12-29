@@ -252,19 +252,21 @@
 .fc-google-success-overlay {
   position: fixed;
   inset: 0;
-  z-index: 120;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 9999;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
   background: radial-gradient(
     circle at 50% 48%,
-    rgba(16, 24, 48, 0.86) 0%,
-    rgba(8, 11, 24, 0.94) 100%
+    rgba(16, 24, 48, 0.88) 0%,
+    rgba(8, 11, 24, 0.95) 100%
   );
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  animation: fcGoogleOverlayIn 0.28s ease-out forwards;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: fcGoogleOverlayIn 0.25s ease-out both;
 }
 
 @keyframes fcGoogleOverlayIn {
@@ -363,9 +365,9 @@
 }
 
 .fc-google-success-check path {
-  stroke-dasharray: 28;
-  stroke-dashoffset: 28;
-  animation: fcGoogleCheckDraw 0.42s ease-out 0.18s forwards;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: fcGoogleCheckDraw 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
 }
 
 @keyframes fcGoogleCheckDraw {
@@ -430,17 +432,12 @@
   .fc-login-bubble,
   .fc-login-card,
   .fc-account-chooser-card,
-  .fc-login-overlay,
-  .fc-google-success-overlay,
-  .fc-google-success-badge,
-  .fc-google-success-glow,
-  .fc-google-success-ripple,
-  .fc-google-success-pill {
+  .fc-login-overlay {
     animation: none !important;
   }
 
-  .fc-google-success-check path {
-    stroke-dashoffset: 0 !important;
+  .fc-google-success-glow,
+  .fc-google-success-ripple {
     animation: none !important;
   }
 }
