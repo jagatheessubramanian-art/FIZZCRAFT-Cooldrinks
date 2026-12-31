@@ -30,16 +30,19 @@ function MenuCard({
   const packPrice = drink.price * activePack.multiplier;
 
   useEffect(() => {
-    if (
-      typeof window === 'undefined' ||
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return undefined;
-    }
+    if (typeof window === 'undefined') return undefined;
 
+    const reduceMotion =
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     let rafId = null;
+
     const updateDepth = () => {
-      setIsCompact(window.innerWidth < 640);
+      const compact = window.innerWidth < 640;
+      setIsCompact(compact);
+      if (compact || reduceMotion) {
+        setScrollDepth(0);
+        return;
+      }
       const el = cardRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
@@ -51,6 +54,7 @@ function MenuCard({
     };
 
     const onScroll = () => {
+      if (window.innerWidth < 640 || reduceMotion) return;
       if (rafId !== null) return;
       rafId = window.requestAnimationFrame(() => {
         updateDepth();
@@ -60,15 +64,16 @@ function MenuCard({
 
     updateDepth();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('resize', updateDepth, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('resize', updateDepth);
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
   const handleMouseMove = (e) => {
+    if (isCompact) return;
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -81,12 +86,10 @@ function MenuCard({
     setTilt({ rx: 0, ry: 0 });
   };
 
-  // Subtle column offset so adjacent cards feel like staggered 3D layers on scroll
-  const depthFactor = isCompact ? 0.45 : index % 3 === 1 ? 1.2 : 0.9;
-  const imgTranslateY = scrollDepth * -16 * depthFactor;
-  const imgRotateX = (isCompact ? scrollDepth * 2 : scrollDepth * 5.5) + tilt.rx;
-  const badgeTranslateY = scrollDepth * -20 * depthFactor;
-  const cardRotateX = (isCompact ? scrollDepth * 1 : scrollDepth * 2.5) + tilt.rx * 0.45;
+  // Subtle column offset so adjacent desktop cards feel layered on scroll; flat on mobile for reliable rendering
+  const depthFactor = index % 3 === 1 ? 1.15 : 0.85;
+  const imgTranslateY = isCompact ? 0 : scrollDepth * -12 * depthFactor;
+  const cardRotateX = isCompact ? 0 : scrollDepth * 2 + tilt.rx * 0.45;
   const cardRotateY = isCompact ? 0 : tilt.ry * 0.6;
 
   return (
@@ -94,47 +97,47 @@ function MenuCard({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{
-        perspective: '1100px',
-      }}
+      style={isCompact ? undefined : { perspective: '1100px' }}
       className="min-w-0"
     >
       <div
         className="group rounded-2xl bg-[#131a27]/90 border border-white/10 hover:border-[#e5bc7a]/40 p-3.5 sm:p-5 flex flex-col justify-between transition-[border-color,box-shadow] duration-300 shadow-[0_14px_36px_rgba(0,0,0,0.35)] h-full"
-        style={{
-          transformStyle: 'preserve-3d',
-          transform: `rotateX(${cardRotateX.toFixed(2)}deg) rotateY(${cardRotateY.toFixed(2)}deg)`,
-          willChange: 'transform',
-        }}
+        style={
+          isCompact
+            ? undefined
+            : {
+                transform: `rotateX(${cardRotateX.toFixed(2)}deg) rotateY(${cardRotateY.toFixed(2)}deg)`,
+              }
+        }
       >
-        <div style={{ transformStyle: 'preserve-3d' }}>
-          {/* 3D Scroll-Layered Product Image */}
-          <div
-            className="aspect-[4/3] rounded-xl mb-5 relative overflow-hidden bg-slate-900 border border-white/10 shadow-lg"
-            style={{ transformStyle: 'preserve-3d' }}
-          >
-            {/* Back Ambient Depth Layer */}
+        <div>
+          {/* Product Image (2D overflow-hidden container so mobile browsers never clip the image) */}
+          <div className="aspect-[4/3] rounded-xl mb-4 sm:mb-5 relative overflow-hidden bg-slate-900 border border-white/10 shadow-lg">
+            {/* Back Ambient Glow Layer (visible while image loads) */}
             <div
-              className="pointer-events-none absolute -inset-4 opacity-35 blur-2xl"
+              className="pointer-events-none absolute inset-0 z-0 opacity-45"
               style={{
-                background: `radial-gradient(circle at 50% 50%, ${drink.color}, transparent 68%)`,
-                transform: `translate3d(0, ${(scrollDepth * 18).toFixed(1)}px, -20px)`,
+                background: `radial-gradient(circle at 50% 50%, ${drink.color}55, transparent 70%)`,
               }}
             />
 
-            {/* Mid 3D Parallax Image Layer */}
+            {/* Product Image Layer */}
             <img
               src={drink.image}
               alt={drink.name}
-              loading="lazy"
-              className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-110"
-              style={{
-                transform: `translate3d(0, ${imgTranslateY.toFixed(1)}px, 16px) rotateX(${imgRotateX.toFixed(2)}deg) scale(1.08)`,
-                willChange: 'transform',
-              }}
+              loading={index < 3 ? 'eager' : 'lazy'}
+              decoding="async"
+              className="relative z-10 block w-full h-full object-cover transition-transform duration-300 ease-out sm:group-hover:scale-105"
+              style={
+                isCompact
+                  ? undefined
+                  : {
+                      transform: `translateY(${imgTranslateY.toFixed(1)}px) scale(1.06)`,
+                    }
+              }
             />
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
+            <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent" />
 
             {/* Front Floating Badge Layer */}
             <button
@@ -146,10 +149,7 @@ function MenuCard({
                   : `Add ${drink.name} to favourites`
               }
               onClick={() => onToggleFavorite(drink.id)}
-              className="absolute top-3 left-3 p-2 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/15 shadow-lg cursor-pointer transition-transform hover:scale-110"
-              style={{
-                transform: `translate3d(0, ${badgeTranslateY.toFixed(1)}px, 34px)`,
-              }}
+              className="absolute top-3 left-3 z-20 p-2 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/15 shadow-lg cursor-pointer transition-transform hover:scale-110"
             >
               <Heart
                 className={`w-3.5 h-3.5 ${
@@ -157,20 +157,10 @@ function MenuCard({
                 }`}
               />
             </button>
-            <span
-              className="absolute top-3 right-3 px-2.5 py-0.5 text-xs font-semibold rounded-full bg-slate-950/82 backdrop-blur-md text-white border border-white/15 shadow-lg"
-              style={{
-                transform: `translate3d(0, ${badgeTranslateY.toFixed(1)}px, 34px)`,
-              }}
-            >
+            <span className="absolute top-3 right-3 z-20 px-2.5 py-0.5 text-xs font-semibold rounded-full bg-slate-950/82 backdrop-blur-md text-white border border-white/15 shadow-lg">
               {drink.tag}
             </span>
-            <span
-              className="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-medium rounded-full bg-[#111724]/85 backdrop-blur-md text-slate-200 border border-white/10 shadow-lg"
-              style={{
-                transform: `translate3d(0, ${(badgeTranslateY * 0.7).toFixed(1)}px, 30px)`,
-              }}
-            >
+            <span className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-medium rounded-full bg-[#111724]/85 backdrop-blur-md text-slate-200 border border-white/10 shadow-lg">
               <Star className="w-3 h-3 text-[#f3c98b] fill-[#f3c98b]" />
               {drink.rating}
             </span>
@@ -334,7 +324,7 @@ export default function MenuGrid({
             </button>
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-7">
             {drinks.map((drink, index) => (
               <MenuCard
                 key={drink.id}

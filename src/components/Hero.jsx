@@ -76,10 +76,10 @@ export default function Hero({
     >
       {/* Subtle Refined Ambient Glow */}
       <div
-        className="pointer-events-none absolute -top-28 right-1/4 w-[540px] h-[540px] rounded-full blur-[160px] opacity-38 transition-colors duration-700"
+        className="pointer-events-none absolute -top-24 right-1/4 w-[320px] h-[320px] sm:w-[540px] sm:h-[540px] rounded-full blur-[80px] sm:blur-[160px] opacity-38 transition-colors duration-700"
         style={{ background: selectedDrink.bgGlow }}
       />
-      <div className="pointer-events-none absolute bottom-0 -left-32 w-[420px] h-[420px] rounded-full blur-[160px] bg-[#e5bc7a]/[0.06]" />
+      <div className="pointer-events-none absolute bottom-0 -left-24 sm:-left-32 w-[260px] h-[260px] sm:w-[420px] sm:h-[420px] rounded-full blur-[80px] sm:blur-[160px] bg-[#e5bc7a]/[0.06]" />
 
       <div className="max-w-7xl mx-auto px-3 sm:px-6 grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center relative z-10">
         {/* Left Copy & Controls */}
